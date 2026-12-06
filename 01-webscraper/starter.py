@@ -1,29 +1,29 @@
 import requests
+from pathlib import Path
 
-# User nach einer Webseite fragen
 def get_input():
     url = input("Die Webseite die du laden möchtest -> ")
     return url
 
-# Den Webseiteninhalt herunterladen
 def load_website_data(url):
     try:
         response = requests.get(url)
-        html_data = response.text    
+        html_data = response.text
         return html_data
-    
-    except:
-        print("Verbindungsfehler")
-        return "Fehler"
+
+    except requests.exceptions.RequestException:
+        print("Fehler beim Laden der Webseite.")
+        return None
 
 def store_data(data):
-    # Pfad erstellen
-    # data in der Datei speichern
-    pass
+    file_path = Path(__file__).parent / "index.html"
+    file_path.write_text(data, encoding="utf-8")
+    return file_path
 
-# PROGRAMM
 url = get_input()
 website_data = load_website_data(url)
 
-print(website_data)
+if website_data is not None:
+    file_path = store_data(website_data)
+    print(f"Datei wurde gespeichert: {file_path}")
 
